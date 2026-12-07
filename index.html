@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed Studio</title>
+<meta name="description" content="Speed Studio makes light, fast Windows apps: SpeedX Player, Speed Player, Speed Browser and Speed Care.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE  calm product studio: confident, quiet, easy on the eyes for long reading
+   IDEA   the Speed Studio app shelf: each app shown as the real Windows window it is
+   PICTURE a SpeedX Player window playing a scene, with the files it also opens fanned beside it
+   COLOUR soft charcoal night ground (never pure black), warm paper by day, brand orange #FF4D2E as the one accent
+   TYPE   Inter 800 display + Inter text, 17px body, generous leading
+   LAYOUT nav; title across the top, window picture full width beneath; apps grid; feature columns; open-source band; footer */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#141418);--bg2:light-dark(#ecebe6,#1b1b21);--card:light-dark(#ffffff,#1f1f26);--line:light-dark(#dcdad3,#2d2d36);--ink:light-dark(#1b1b20,#e6e5ea);--mut:light-dark(#55545d,#a7a6b1);--acc:#ff4d2e;--acct:light-dark(#c8341a,#ff7a5f);--soft:light-dark(#ffe6df,#3a1f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acct)}a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.lead{color:var(--mut);max-width:62ch;margin-top:14px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn:hover{border-color:var(--mut);color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:#e8401f;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand svg{width:34px;height:34px;border-radius:9px}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.links a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500;padding:8px 2px}
+.links a:hover{color:var(--ink)}
+.links .btn{min-height:40px;padding:0 14px;font-size:15px}
+</style>
+<header class="nav band" style="padding-block:0">
+<div class="wrap">
+<a class="brand" href="#top" aria-label="Speed Studio home">
+<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#111114"/><g transform="translate(286 256) scale(0.86) skewX(-10) translate(-256 -256)" fill="none" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"><path d="M352 166H220A45 45 0 0 0 220 256H292A45 45 0 0 1 292 346H196" stroke="#fff"/><path d="M134 346H118" stroke="#FF4D2E"/><path d="M60 346H58" stroke="#FF4D2E" opacity=".5"/></g></svg>
+Speed Studio</a>
+<nav class="links" aria-label="Main">
+<a href="#apps">Apps</a>
+<a href="#speedx">SpeedX Player</a>
+<a href="#open">Open source</a>
+<a href="#contact">Contact</a>
+<a class="btn" href="https://github.com/SpeedStudio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+</nav>
+</div>
+</header>
+
+<style>
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,62px);font-weight:800;line-height:1.04}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fact{border-top:2px solid var(--acc);padding-top:10px}
+.fact b{display:block;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.fact span{color:var(--mut);font-size:15px}
+.stage{position:relative;margin-top:clamp(32px,5vw,56px);padding:0 0 clamp(36px,5vw,64px)}
+.win{position:relative;z-index:2;max-width:880px;margin:0 auto;border-radius:16px;overflow:hidden;background:#0f0f13;border:1px solid #2b2b33;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.tbar{display:flex;align-items:center;gap:10px;height:38px;padding:0 12px;background:#18181d;color:#c9c8d2;font-size:13px}
+.tbar svg{width:20px;height:20px;border-radius:5px}
+.tbar .dots{margin-left:auto;display:flex;gap:16px;color:#8d8c97}
+.scene{display:block;width:100%;height:auto;aspect-ratio:16/8}
+.cbar{display:flex;align-items:center;gap:14px;padding:10px 16px 14px;background:#18181d;color:#d8d7e0}
+.seek{flex:1;height:5px;border-radius:3px;background:#34343d;position:relative}
+.seek i{position:absolute;inset:0 62% 0 0;background:var(--acc);border-radius:3px}
+.seek i::after{content:"";position:absolute;right:-7px;top:-4.5px;width:14px;height:14px;border-radius:50%;background:#fff}
+.time{font-size:13px;color:#a8a7b2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chips{position:absolute;inset:0;z-index:3;pointer-events:none}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
+.chip .ic{width:18px;height:18px;color:var(--acct)}
+.c1{left:2%;top:14%}.c2{left:0;top:48%}.c3{left:4%;bottom:14%}.c4{right:2%;top:10%}.c5{right:0;top:44%}.c6{right:4%;bottom:12%}
+.stage::before{content:"";position:absolute;left:-50vw;right:-50vw;bottom:0;height:46%;background:var(--bg2);z-index:0}
+@media(max-width:1000px){.c2,.c5{display:none}}
+@media(max-width:760px){.hero .top{grid-template-columns:minmax(0,1fr)}.chips{display:none}}
+@media(max-width:420px){.facts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="top">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Light, fast Windows apps that respect you</h1>
+<p class="lead">Speed Studio makes clean, comfortable software for everyday Windows use. No ads, no accounts, no tracking: just tools that open fast and stay out of your way.</p>
+<div class="acts">
+<a class="btn pri" href="https://github.com/SpeedStudio/SpeedXPlayer/releases"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Download SpeedX Player</a>
+<a class="btn" href="#apps">See all apps</a>
+</div>
+</div>
+<div class="facts" aria-label="At a glance">
+<div class="fact"><b>4 apps</b><span>for Windows 10 and 11</span></div>
+<div class="fact"><b>Free</b><span>no ads or accounts</span></div>
+<div class="fact"><b>Open source</b><span>SpeedX Player, GPL v3</span></div>
+</div>
+</div>
+</div>
+<div class="stage">
+<div class="win" role="img" aria-label="SpeedX Player window playing a video, with its control bar">
+<div class="tbar"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#111114"/><g transform="translate(286 256) scale(0.86) skewX(-10) translate(-256 -256)" fill="none" stroke-width="54" stroke-linecap="round"><path d="M352 166H220A45 45 0 0 0 220 256H292A45 45 0 0 1 292 346H196" stroke="#fff"/><path d="M134 346H118" stroke="#FF4D2E"/></g></svg>SpeedX Player<span class="dots" aria-hidden="true"><span>—</span><span>▢</span><span>✕</span></span></div>
+<svg class="scene" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f3d"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2b48"/><stop offset="1" stop-color="#16121f"/></linearGradient></defs>
+<rect width="800" height="400" fill="url(#sky)"/>
+<circle cx="560" cy="250" r="78" fill="#ffd2a8"/>
+<path d="M0 262 120 196 210 238 330 158 452 236 560 186 690 232 800 190V400H0Z" fill="#6e3f5c"/>
+<path d="M0 292 150 236 286 282 410 224 548 284 680 250 800 278V400H0Z" fill="#4a2c48"/>
+<rect y="300" width="800" height="100" fill="url(#sea)"/>
+<g fill="#ffd2a8" opacity=".55"><rect x="500" y="312" width="120" height="3" rx="1.5"/><rect x="520" y="326" width="80" height="3" rx="1.5"/><rect x="535" y="340" width="50" height="3" rx="1.5"/></g>
+<text x="400" y="372" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="600" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">Subtitles stay crisp at any size</text>
+</svg>
+<div class="cbar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><div class="seek"><i></i></div><span class="time">1:32:08 / 2:28:40</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13M3 12h13M3 18h9"/><path d="m18 15 3 3-3 3"/></svg></div>
+</div>
+<div class="chips" aria-hidden="true">
+<div class="chip c1"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Report.pdf</div>
+<div class="chip c2"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Lecture.pptx</div>
+<div class="chip c3"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Novel.epub</div>
+<div class="chip c4"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>IMG_2041.heic</div>
+<div class="chip c5"><svg class="ic" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Song.flac</div>
+<div class="chip c6"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>Comics.cbz</div>
+</div>
+</div>
+</section>
+
+<style>
+#apps{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.app{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.app .hd{display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#111114;color:#fff;font-weight:800;font-size:20px;flex:none;letter-spacing:-.02em}
+.logo .ic{width:26px;height:26px}
+.app h3 small{display:block;font-size:14px;font-weight:500;color:var(--mut);letter-spacing:0;margin-top:3px}
+.app p{color:var(--mut);font-size:16px}
+.app ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.app li{display:flex;gap:10px;align-items:flex-start}
+.app li .ic{width:18px;height:18px;margin-top:3px;color:var(--acct)}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--acct)}
+.app .btn{align-self:flex-start;margin-top:auto}
+.soon{margin-top:18px;padding:20px 24px;border-radius:18px;border:1px dashed var(--line);display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center;color:var(--mut)}
+.soon b{color:var(--ink)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="apps">
+<div class="wrap">
+<h2>Our apps</h2>
+<p class="lead">Each app does one job well and shares the same calm look, so moving between them feels familiar.</p>
+<div class="grid">
+
+<article class="app">
+<div class="hd"><img class="logo" src="data:image/png;base64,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" alt="SpeedX Player icon" width="52" height="52" style="background:none"><h3>SpeedX Player<small>Video, music, documents and more</small></h3></div>
+<span class="tag">Flagship · version 2.8</span>
+<p>Our most complete player. Sharp picture from the mpv engine, PotPlayer-class subtitles, and one window that also opens PDFs, slides, e-books, comics and photos.</p>
+<ul>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Subtitle translation, AI subtitles and a line-by-line editor</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Playlist tabs, search and folder groups</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Open source under the GNU GPL v3</li>
+</ul>
+<a class="btn pri" href="https://github.com/SpeedStudio/SpeedXPlayer/releases">Download</a>
+</article>
+
+<article class="app">
+<div class="hd"><div class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg></div><h3>Speed Player<small>Simple video and music player</small></h3></div>
+<span class="tag">Version 1.0</span>
+<p>A clean, no-fuss player built on the VLC engine, with black and white themes and familiar menus. Ideal when you just want to press play.</p>
+<ul>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plays almost every video and audio format</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Black and white themes</li>
+</ul>
+<a class="btn" href="https://github.com/SpeedStudio">On GitHub</a>
+</article>
+
+<article class="app">
+<div class="hd"><div class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h3>Speed Browser<small>A light web browser for Windows</small></h3></div>
+<p>Our own browser, built on Microsoft's modern Edge (WebView2) engine, so sites work as they should while the app stays small and quick.</p>
+<ul>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Modern web engine, simple interface</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Installs like any Windows app</li>
+</ul>
+<a class="btn" href="https://github.com/SpeedStudio">On GitHub</a>
+</article>
+
+<article class="app">
+<div class="hd"><div class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Speed Care<small>PC care and security</small></h3></div>
+<p>Keeps your PC tidy, quick and safe in one place, with Speed AI, a built-in assistant that explains what each fix does.</p>
+<ul>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cleaning, speed-up and security tools</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Speed AI assistant</li>
+</ul>
+<a class="btn" href="https://github.com/SpeedStudio">On GitHub</a>
+</article>
+
+</div>
+<div class="soon"><b>Coming next</b><span>Speed Hub: all Speed Studio apps and their settings in one place</span><span>Speed Wallpapers: a huge wallpaper collection, cropped to your screen</span></div>
+</div>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 36px;margin-top:36px}
+.f h3{display:flex;align-items:center;gap:12px;font-size:18px}
+.f h3 span{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--acct);flex:none}
+.f p{color:var(--mut);font-size:16px;margin-top:10px}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="speedx">
+<div class="wrap">
+<h2>Inside SpeedX Player</h2>
+<p class="lead">Everything you'd expect from a top video player, plus the files you open every day, in one ad-free window. Advanced options stay tucked away so the main menu stays simple.</p>
+<div class="feat">
+<div class="f"><h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8"/></svg></span>Picture</h3><p>The mpv engine with GPU scaling, HDR, smooth motion and anime upscaling. Each format gets a fullscreen mode suited to it.</p></div>
+<div class="f"><h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"/></svg></span>Sound</h3><p>Equalizer, night mode, clearer dialogue, key change, karaoke voice remover, room and hall effects, and 5.1 speaker mixing.</p></div>
+<div class="f"><h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 15h4M15 15h2M7 11h2M13 11h4"/></svg></span>Subtitles</h3><p>Crisp, adjustable subtitles, two at once, live translation, AI-made subtitles, fine sync steps and a line-by-line editor.</p></div>
+<div class="f"><h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>Documents</h3><p>PDF with dark reading and bookmarks, PowerPoint with presenter view, pen and laser, e-books, comics, text and code.</p></div>
+<div class="f"><h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>Phone remote</h3><p>Scan a QR code and your phone becomes a remote: play, pause, seek, volume and turning slides.</p></div>
+<div class="f"><h3><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span>Add-ons</h3><p>Turn on only what you want: Discord status, Trakt and Last.fm, automatic intro skip, synced lyrics and watch together.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+#open{background:#111114;color:#e6e5ea;color-scheme:dark}
+#open .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+#open .lead{color:#b4b3be}
+#open ol{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:n}
+#open li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+#open li .ic{width:40px;height:40px;padding:9px;border-radius:12px;background:#2a1c19;color:#ff7a5f}
+#open li b{display:block;font-weight:600;color:#fff}
+#open li span{color:#b4b3be;font-size:16px}
+#open a{color:#ff8a70}#open a:hover{color:#fff}
+@media(max-width:760px){#open .split{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="open">
+<div class="wrap split">
+<div>
+<h2>Open source, and honest about it</h2>
+<p class="lead">SpeedX Player is free software under the GNU General Public License v3. Anyone can read its code and see for themselves that it has no tracking and no ads.</p>
+<p class="lead">The licence lets people change and share the code. A changed copy must use a different name and logo, and must say it has been changed.</p>
+</div>
+<ol>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Get the official version</b><span>Only downloads from <a href="https://github.com/SpeedStudio">github.com/SpeedStudio</a> are official. We update and fix only those.</span></div></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg><div><b>Changed copies aren't ours</b><span>Speed Studio is not responsible for modified or repackaged copies, or for any problem they cause.</span></div></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg><div><b>Found a bug? Tell us</b><span>Email us or comment on any SpeedX Player post. We're here to fix it.</span></div></li>
+</ol>
+</div>
+</section>
+
+<style>
+.priv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.pv{padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.pv h3{display:flex;gap:10px;align-items:center;font-size:18px}
+.pv h3 .ic{color:var(--acct)}
+.pv p{color:var(--mut);font-size:16px;margin-top:8px}
+@media(max-width:760px){.priv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="privacy">
+<div class="wrap">
+<h2>Your files stay yours</h2>
+<div class="priv">
+<div class="pv"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/><path d="m2 2 20 20"/></svg>No account</h3><p>Install and use. No sign-up, no login, no email needed.</p></div>
+<div class="pv"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>No ads</h3><p>No banners, no pop-ups and no extra software in the installers.</p></div>
+<div class="pv"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/></svg>No tracking</h3><p>Nothing about what you watch or open leaves your PC. Online extras only run when you turn them on.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.foot{background:var(--bg2);border-top:1px solid var(--line)}
+.foot .cta{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.foot .cta .acts{display:flex;gap:12px;flex-wrap:wrap}
+.foot .meta{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mut);font-size:15px}
+.foot .meta a{color:var(--mut)}.foot .meta a:hover{color:var(--ink)}
+.mail{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+</style>
+<footer class="band foot" id="contact">
+<div class="wrap">
+<div class="cta">
+<div>
+<h2>Say hello</h2>
+<p class="lead">Questions, ideas or a bug to report: write to <span class="mail">speedstudio.dev@gmail.com</span></p>
+</div>
+<div class="acts">
+<a class="btn pri" href="mailto:speedstudio.dev@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email us</a>
+<a class="btn" href="https://github.com/SpeedStudio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Follow on GitHub</a>
+</div>
+</div>
+<div class="meta">
+<span>© 2026 Speed Studio</span>
+<a href="#apps">Apps</a>
+<a href="#speedx">SpeedX Player</a>
+<a href="#open">Open source</a>
+<a href="#privacy">Privacy</a>
+<span>Apps for Windows 10 and 11 (64-bit)</span>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
